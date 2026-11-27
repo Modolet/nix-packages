@@ -11,10 +11,21 @@
     {
       packages.x86_64-linux =
         let
-          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          pkgs = import nixpkgs {
+            system = "x86_64-linux";
+            config.allowUnfreePredicate =
+              pkg:
+              builtins.elem (nixpkgs.lib.getName pkg) [
+                "feishu"
+                "spotify"
+              ];
+          };
           sources = builtins.fromJSON (builtins.readFile ./pkgs/sources.json);
         in
-        {
+        import ./pkgs/native.nix { inherit pkgs sources; }
+        // import ./pkgs/desktop.nix { inherit pkgs sources; }
+        // {
+          vkd3d-proton = pkgs.callPackage ./pkgs/vkd3d-proton.nix { release = sources.vkd3d-proton; };
           t3code = pkgs.callPackage ./pkgs/t3code.nix { release = sources.t3code; };
           orca = pkgs.callPackage ./pkgs/orca.nix { release = sources.orca; };
         };

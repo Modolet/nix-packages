@@ -1,10 +1,66 @@
 {
+  "clash-verge-rev": {
+    "desktop": {
+      "sha256": "add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf",
+      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_amd64.deb"
+    },
+    "version": "2.5.10"
+  },
+  "feishu": {
+    "desktop": {
+      "sha256": "sha256-fHRM4QHin1DY0PwJl4i2TLOJ3eMXgXin/On/zb8pbhM=",
+      "url": "https://sf3-cn.feishucdn.com/obj/ee-appcenter/fc38d53a/Feishu-linux_x64-7.72.23.deb"
+    },
+    "version": "7.72.23"
+  },
+  "fuse3": {
+    "src": {
+      "sha256": "bcd19582c5e30f7fe45dd86a5540e998590aa01903afc7ebcbeea6c8ac5421ee",
+      "url": "https://github.com/libfuse/libfuse/releases/download/fuse-3.18.3/fuse-3.18.3.tar.gz"
+    },
+    "version": "3.18.3"
+  },
+  "libvirt": {
+    "src": {
+      "sha256": "sha256-3PV52KlJ9Mv1aCBSnUjyADgqSOoShV/97XwWoYk1PNc=",
+      "url": "https://download.libvirt.org/libvirt-12.9.0.tar.xz"
+    },
+    "version": "12.9.0"
+  },
+  "linux-pam": {
+    "src": {
+      "sha256": "2ce4765fd49df6693771ef2941f81e33d8ee14b94a81a5c7b369aa3b137b85a5",
+      "url": "https://github.com/linux-pam/linux-pam/releases/download/v1.7.3/Linux-PAM-1.7.3.tar.xz"
+    },
+    "version": "1.7.3"
+  },
   "orca": {
     "desktop": {
       "sha256": "b51609602690ea46412dcb6c55d06810e51f8fc8bb6c8777916b2336bb20b3ba",
       "url": "https://github.com/stablyai/orca/releases/download/v1.4.279/orca-ide_1.4.279_amd64.deb"
     },
     "version": "1.4.279"
+  },
+  "seafile-client": {
+    "desktop": {
+      "sha256": "eb3f9bc5bf6d82104cfe52a4a75a98d7fd4297d01ee1bd338b887c1ad92e8860",
+      "url": "https://github.com/haiwen/seafile-client/releases/download/v9.0.22/Seafile-x86_64.AppImage"
+    },
+    "version": "9.0.22"
+  },
+  "siyuan": {
+    "desktop": {
+      "sha256": "280f7e46e6bed0bd8f87905e659836a85e8b2f4562c6599c67152d631d571223",
+      "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.8.12/siyuan-3.8.12-linux.deb"
+    },
+    "version": "3.8.12"
+  },
+  "spotify": {
+    "desktop": {
+      "sha256": "20f327441d11b202c82e65b69ec990ef631eb66605da15f41076c049acb718e4",
+      "url": "https://repository.spotify.com/pool/non-free/s/spotify-client/spotify-client_1.3.4.258.gc60b10b0946a_amd64.deb"
+    },
+    "version": "1.3.4.258.gc60b10b0946a"
   },
   "t3code": {
     "cli": {
@@ -16,5 +72,13 @@
       "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/T3-Code-0.1.13-amd64.deb"
     },
     "version": "0.1.13"
+  },
+  "vkd3d-proton": {
+    "src": {
+      "hash": "sha256-61stB+b8HS9X3ElpmUPW64ud7FtO8JXA4HliMcJKFj0=",
+      "rev": "4522cc1a8b1347f1ab1b0f7b14a23ed9444d95d1",
+      "url": "https://github.com/HansKristian-Work/vkd3d-proton.git"
+    },
+    "version": "3.1"
   }
 }

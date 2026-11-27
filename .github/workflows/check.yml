@@ -10,10 +10,25 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: launchers
+            packages: .#t3code .#orca
+          - group: desktop
+            packages: .#seafile-client .#siyuan .#clash-verge-rev .#feishu .#spotify
+          - group: system
+            packages: .#fuse3 .#linux-pam .#vkd3d-proton .#libvirt
+    name: Build ${{ matrix.group }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
-      - run: nix build .#t3code .#orca --no-link
+      - env:
+          PACKAGES: ${{ matrix.packages }}
+        run: |
+          read -r -a packages <<< "$PACKAGES"
+          nix build --no-link "${packages[@]}"
