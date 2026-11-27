@@ -1,0 +1,20 @@
+{
+  "orca": {
+    "desktop": {
+      "sha256": "b51609602690ea46412dcb6c55d06810e51f8fc8bb6c8777916b2336bb20b3ba",
+      "url": "https://github.com/stablyai/orca/releases/download/v1.4.279/orca-ide_1.4.279_amd64.deb"
+    },
+    "version": "1.4.279"
+  },
+  "t3code": {
+    "cli": {
+      "sha256": "64e0f8446d3f618b157d4e5a0a6808ab3c8bf1a1b3e44eab3100e554be05e5d7",
+      "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/t3-0.1.13-linux-x64.tar.gz"
+    },
+    "desktop": {
+      "sha256": "630dfe9d041b42622d9e5d5b1138b3f1068136eb12af85ec34d491e33aeaa061",
+      "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.13/T3-Code-0.1.13-amd64.deb"
+    },
+    "version": "0.1.13"
+  }
+}
