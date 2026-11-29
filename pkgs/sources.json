@@ -36,10 +36,10 @@
   },
   "orca": {
     "desktop": {
-      "sha256": "5155625ba9320909b43092e764c5e0b7fd6d2f175b55d1b458590e5bd116742d",
-      "url": "https://github.com/stablyai/orca/releases/download/v1.4.281/orca-ide_1.4.281_amd64.deb"
+      "sha256": "3248b235188633658628066ca7cbc588dd87d04175707f485e4481cacb7d7773",
+      "url": "https://github.com/stablyai/orca/releases/download/v1.4.282/orca-ide_1.4.282_amd64.deb"
     },
-    "version": "1.4.281"
+    "version": "1.4.282"
   },
   "seafile-client": {
     "desktop": {
