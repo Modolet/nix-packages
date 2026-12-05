@@ -36,10 +36,10 @@
   },
   "orca": {
     "desktop": {
-      "sha256": "95ae83e58aff9e8dafcebd10c3004b217efcd7a22500bb327aca3b1f60b7da7a",
-      "url": "https://github.com/stablyai/orca/releases/download/v1.4.288/orca-ide_1.4.288_amd64.deb"
+      "sha256": "9108cc0c9d4c0118dd1fff2f929970b0a76cb8f9f30d25aa3853945493db958e",
+      "url": "https://github.com/stablyai/orca/releases/download/v1.4.291/orca-ide_1.4.291_amd64.deb"
     },
-    "version": "1.4.288"
+    "version": "1.4.291"
   },
   "seafile-client": {
     "desktop": {
@@ -75,10 +75,10 @@
   },
   "vkd3d-proton": {
     "src": {
-      "hash": "sha256-61stB+b8HS9X3ElpmUPW64ud7FtO8JXA4HliMcJKFj0=",
-      "rev": "4522cc1a8b1347f1ab1b0f7b14a23ed9444d95d1",
+      "hash": "sha256-A8SwR06M6fx1BlVE6J6BQIebrfNQYhFNSa1hJY6uZyY=",
+      "rev": "16ff748bd71a8662ac993fdf66f79370357608c4",
       "url": "https://github.com/HansKristian-Work/vkd3d-proton.git"
     },
-    "version": "3.1"
+    "version": "3.2"
   }
 }
