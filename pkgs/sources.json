@@ -69,10 +69,10 @@
   },
   "orca": {
     "desktop": {
-      "sha256": "03ccd1f6b2837ff0fd6637462bce297acdbd499900efd2c2e22d03c4edffb36e",
-      "url": "https://github.com/stablyai/orca/releases/download/v1.4.295/orca-ide_1.4.295_amd64.deb"
+      "sha256": "432d9b8e0d9d485f6debf5a8aab9a55356d369a2e3db3016b3edbad8486b9434",
+      "url": "https://github.com/stablyai/orca/releases/download/v1.4.298/orca-ide_1.4.298_amd64.deb"
     },
-    "version": "1.4.295"
+    "version": "1.4.298"
   },
   "seafile-client": {
     "desktop": {
@@ -97,14 +97,14 @@
   },
   "t3code": {
     "cli": {
-      "sha256": "fa7dac81fc43fe23a0fca9aff1dfbbd3aee1c34de8081a5c3055246153ced0d2",
-      "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/t3-0.1.14-linux-x64.tar.gz"
+      "sha256": "ea80913cdfb6c823614cac110dc86b32dc7a9fb3369cedacea029ef08414e7a4",
+      "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.15/t3-0.1.15-linux-x64.tar.gz"
     },
     "desktop": {
-      "sha256": "36bb7ef8ebfc46c6fb660dd732a93923302b1c1bc7378d78c141bc0a3bba3b03",
-      "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/T3-Code-0.1.14-amd64.deb"
+      "sha256": "d6c5b12b98dc79f6a57edf49f414c7d15167102da287bc256a0bf083e016bd85",
+      "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.15/T3-Code-0.1.15-amd64.deb"
     },
-    "version": "0.1.14"
+    "version": "0.1.15"
   },
   "vkd3d-proton": {
     "src": {
