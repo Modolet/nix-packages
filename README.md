@@ -16,7 +16,7 @@
 | `feishu` | `bytedance-feishu` | — |
 | `spotify` | `spotify` | — |
 
-`fuse3`、`linux-pam`、`vkd3d-proton` 和 `libvirt` 作为独立 flake 包输出。FUSE 工具位于 `fuse3.bin`。VKD3D-Proton 跟踪正式标签及其 Git 子模块，输出原生库和开发文件。Clash Verge Rev 的 DEB 包含上游服务程序，配置服务模式或 TUN 时需核对所用 NixOS 模块与上游服务的接口。
+`fuse3`、`linux-pam`、`vkd3d-proton` 和 `libvirt` 作为独立 flake 包输出。FUSE 工具位于 `fuse3.bin`。VKD3D-Proton 跟踪正式标签及其 Git 子模块，输出原生库和开发文件。Clash Verge Rev 的 DEB 包含上游服务程序，配置服务模式或 TUN 时需核对所用 NixOS 模块与上游服务的接口。`antigravity-hub` 会在 `Antigravity-Chinese-Localization` 存在同版本正式发布时自动合入对应的 `app.asar` 汉化补丁，未发布匹配版本时回退到官方自带界面。
 
 ```sh
 nix run github:Modolet/nix-packages#t3code

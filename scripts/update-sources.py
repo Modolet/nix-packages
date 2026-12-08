@@ -146,6 +146,35 @@ def antigravity_cli(current):
     return {"version": version, "cli": asset(url)}
 
 
+def antigravity_hub_localization(version):
+    repo = "antigravity-cn-community/Antigravity-Chinese-Localization"
+    releases = json.loads(
+        subprocess.check_output(["gh", "api", f"repos/{repo}/releases?per_page=30"])
+    )
+    pattern = re.compile(rf"^v{re.escape(version)}(?:\.(\d+(?:\.\d+)*))?$")
+    candidates = []
+    for release in releases:
+        if release["draft"] or release["prerelease"]:
+            continue
+        match = pattern.fullmatch(release["tag_name"])
+        if not match:
+            continue
+        patch = tuple(int(part) for part in match[1].split(".")) if match[1] else ()
+        candidates.append((patch, release))
+    if not candidates:
+        return None
+    _, release = max(candidates, key=lambda item: item[0])
+    tag = release["tag_name"]
+    item = next((entry for entry in release["assets"] if entry["name"] == "app.asar"), None)
+    if not item:
+        return None
+    url = f"https://github.com/{repo}/releases/download/{tag}/app.asar"
+    digest = item.get("digest") or ""
+    if item["browser_download_url"] != url or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+        raise ValueError(f"{repo}: missing URL or SHA-256 digest for {tag}/app.asar")
+    return asset(url, digest.removeprefix("sha256:"))
+
+
 def antigravity_hub(current):
     manifest = fetch(
         "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app"
@@ -166,9 +195,16 @@ def antigravity_hub(current):
         "https://storage.googleapis.com/antigravity-public/antigravity-hub/"
         f"{url_match[1]}/Antigravity.tar.gz"
     )
-    if current.get("desktop", {}).get("url") == url:
-        return current
-    return {"version": version, "desktop": asset(url)}
+    desktop = (
+        current["desktop"]
+        if current.get("desktop", {}).get("url") == url
+        else asset(url)
+    )
+    source = {"version": version, "desktop": desktop}
+    localization = antigravity_hub_localization(version)
+    if localization is not None:
+        source["localization"] = localization
+    return source
 
 
 def antigravity_ide():
