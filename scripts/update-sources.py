@@ -16,6 +16,9 @@ RELEASES = {
         {"desktop": "T3-Code-{version}-amd64.deb", "cli": "t3-{version}-linux-x64.tar.gz"},
     ),
     "orca": ("stablyai/orca", "v", {"desktop": "orca-ide_{version}_amd64.deb"}),
+    "codex": (
+        "openai/codex", "rust-v", {"package": "codex-package-x86_64-unknown-linux-musl.tar.gz"},
+    ),
     "seafile-client": ("haiwen/seafile-client", "v", {"desktop": "Seafile-x86_64.AppImage"}),
     "siyuan": ("siyuan-note/siyuan", "v", {"desktop": "siyuan-{version}-linux.deb"}),
     "clash-verge-rev": (
@@ -127,6 +130,71 @@ def libvirt(current):
     return {"version": version, "src": asset(url)}
 
 
+def antigravity_cli(current):
+    base = "https://storage.googleapis.com/antigravity-public/antigravity-cli"
+    version = fetch(f"{base}/latest").decode().strip()
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError(f"unexpected Antigravity CLI version {version}")
+    if current.get("version") == version:
+        return current
+    manifest = json.loads(fetch(f"{base}/{version}/manifest.json"))
+    url = manifest["platforms"]["linux-x64"]["url"]
+    if not re.fullmatch(
+        rf"{re.escape(base)}/{re.escape(version)}-\d+/linux-x64/cli_linux_x64\.tar\.gz", url
+    ):
+        raise ValueError(f"unexpected Antigravity CLI download URL {url}")
+    return {"version": version, "cli": asset(url)}
+
+
+def antigravity_hub(current):
+    manifest = fetch(
+        "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app"
+        "/manifest/latest-x64-linux.yml"
+    ).decode()
+    version_match = re.search(r"^version:\s*(\d+\.\d+\.\d+)\s*$", manifest, re.MULTILINE)
+    url_match = re.search(
+        r"https://storage\.googleapis\.com/antigravity-public/antigravity-hub/"
+        r"(\d+\.\d+\.\d+-\d+/linux-x64)/Antigravity\.AppImage",
+        manifest,
+    )
+    if not version_match or not url_match:
+        raise ValueError("unexpected Antigravity Hub manifest")
+    version = version_match[1]
+    if not url_match[1].startswith(version + "-"):
+        raise ValueError(f"mismatched Antigravity Hub version {version} and URL {url_match[0]}")
+    url = (
+        "https://storage.googleapis.com/antigravity-public/antigravity-hub/"
+        f"{url_match[1]}/Antigravity.tar.gz"
+    )
+    if current.get("desktop", {}).get("url") == url:
+        return current
+    return {"version": version, "desktop": asset(url)}
+
+
+def antigravity_ide():
+    info = json.loads(fetch(
+        "https://antigravity-ide-auto-updater-974169037036.us-central1.run.app"
+        "/api/update/linux-x64/stable/latest"
+    ))
+    url = info["url"].replace(" ", "%20")
+    match = re.fullmatch(
+        r"https://edgedl\.me\.gvt1\.com/edgedl/release2/j0qc3/antigravity/stable/"
+        r"(\d+\.\d+\.\d+)-\d+/linux-x64/Antigravity%20IDE\.tar\.gz",
+        url,
+    )
+    digest = info.get("sha256hash") or ""
+    vscode_version = info.get("productVersion") or ""
+    if not match or not re.fullmatch(r"[0-9a-f]{64}", digest) or not re.fullmatch(
+        r"\d+\.\d+\.\d+", vscode_version
+    ):
+        raise ValueError("unexpected Antigravity IDE update payload")
+    return {
+        "version": match[1],
+        "vscodeVersion": vscode_version,
+        "desktop": asset(url, digest),
+    }
+
+
 def save(path, sources):
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(sources, indent=2, sort_keys=True) + "\n")
@@ -140,6 +208,7 @@ def version_key(version):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--build", action="store_true", help="validate each update before keeping it")
+    parser.add_argument("packages", nargs="*", help="optional subset of packages to update")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     path = root / "pkgs" / "sources.json"
@@ -147,11 +216,19 @@ def main():
     getters = {
         name: lambda _current, spec=spec: github_release(*spec) for name, spec in RELEASES.items()
     } | {
+        "antigravity-cli": antigravity_cli,
+        "antigravity-hub": antigravity_hub,
+        "antigravity-ide": lambda _: antigravity_ide(),
         "feishu": feishu,
         "spotify": lambda _: spotify(),
         "vkd3d-proton": vkd3d_proton,
         "libvirt": libvirt,
     }
+    if args.packages:
+        unknown = [name for name in args.packages if name not in getters]
+        if unknown:
+            raise SystemExit("Unknown packages: " + ", ".join(unknown))
+        getters = {name: getters[name] for name in args.packages}
     failed = []
     for name, getter in getters.items():
         previous = sources.get(name, {})

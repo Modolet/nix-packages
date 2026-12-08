@@ -6,6 +6,10 @@
 | --- | --- | --- |
 | `t3code` | `t3code-desktop` | `t3` |
 | `orca` | `orca-ide-desktop` | `orca-ide` |
+| `codex` | — | `codex` |
+| `antigravity-cli` | — | `agy` |
+| `antigravity-hub` | `antigravity` | — |
+| `antigravity-ide` | `antigravity-ide` | `antigravity-ide` |
 | `seafile-client` | `seafile-client` | — |
 | `siyuan` | `siyuan` | — |
 | `clash-verge-rev` | `clash-verge` | `verge-mihomo` |
@@ -40,6 +44,6 @@ inputs.nix-packages = {
 }
 ```
 
-GitHub Actions 每天检查上游正式版。更新器读取 GitHub Releases、飞书 Linux 下载接口、Spotify APT 索引和 libvirt 正式版标签，固定下载地址和 SHA-256。每个包独立构建，构建通过的更新会提交到默认分支。上游查询失败或构建失败的包会保留当前版本，详情显示在该次 Actions 日志。也可以手动运行 **Update package versions**。
+GitHub Actions 每天检查上游正式版。更新器读取 GitHub Releases、Antigravity 官方发布清单、飞书 Linux 下载接口、Spotify APT 索引和 libvirt 正式版标签，固定下载地址和 SHA-256。每个包独立构建，构建通过的更新会提交到默认分支。上游查询失败或构建失败的包会保留当前版本，详情显示在该次 Actions 日志。也可以手动运行 **Update package versions**。
 
 使用方通过 `nix flake update nix-packages` 刷新输入，再重建配置。

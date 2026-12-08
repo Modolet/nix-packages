@@ -1,10 +1,39 @@
 {
+  "antigravity-cli": {
+    "cli": {
+      "sha256": "sha256-2Jwba9tVaV8QgmXet8Ukzxotk6PTJdIzdrDFPDhfkLA=",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.26-5842117080252416/linux-x64/cli_linux_x64.tar.gz"
+    },
+    "version": "1.5.26"
+  },
+  "antigravity-hub": {
+    "desktop": {
+      "sha256": "sha256-fkq2mx5QdPr0OOxmkWvFoezjQFRH/h04FbIOve5P4Hs=",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/linux-x64/Antigravity.tar.gz"
+    },
+    "version": "2.38.0"
+  },
+  "antigravity-ide": {
+    "desktop": {
+      "sha256": "f95d60362a342e7a19186825b4dde57d5031eb9d1c820519a967ed2fc824d09d",
+      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.10.0-5643617398816768/linux-x64/Antigravity%20IDE.tar.gz"
+    },
+    "version": "2.10.0",
+    "vscodeVersion": "1.107.0"
+  },
   "clash-verge-rev": {
     "desktop": {
       "sha256": "add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf",
       "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_amd64.deb"
     },
     "version": "2.5.10"
+  },
+  "codex": {
+    "package": {
+      "sha256": "c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+    },
+    "version": "0.174.0"
   },
   "feishu": {
     "desktop": {

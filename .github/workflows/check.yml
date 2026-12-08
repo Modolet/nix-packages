@@ -16,7 +16,9 @@ jobs:
       matrix:
         include:
           - group: launchers
-            packages: .#t3code .#orca
+            packages: .#t3code .#orca .#codex
+          - group: antigravity
+            packages: .#antigravity-cli .#antigravity-hub .#antigravity-ide
           - group: desktop
             packages: .#seafile-client .#siyuan .#clash-verge-rev .#feishu .#spotify
           - group: system
