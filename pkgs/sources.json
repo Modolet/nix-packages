@@ -1,10 +1,10 @@
 {
   "antigravity-cli": {
     "cli": {
-      "sha256": "sha256-cmW5sc5o/OTlsp4SvPuyxnoExnXVsfdpjtbWk+k0ItI=",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.27-6126849739325440/linux-x64/cli_linux_x64.tar.gz"
+      "sha256": "sha256-U+0lkZcnwR4amM9Od2w4tAFDAEpu+H7ymtzhKNUC4Dc=",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-6487878381993984/linux-x64/cli_linux_x64.tar.gz"
     },
-    "version": "1.5.27"
+    "version": "1.5.29"
   },
   "antigravity-hub": {
     "desktop": {
@@ -69,10 +69,10 @@
   },
   "orca": {
     "desktop": {
-      "sha256": "2a83b83b5a915b9ade0c825425ebb2166f598aa402faf0f1f132ec70c12d7541",
-      "url": "https://github.com/stablyai/orca/releases/download/v1.4.301/orca-ide_1.4.301_amd64.deb"
+      "sha256": "6377bd8211d5932ce6a303843feb3ff024fbe0133484bfda45996b343fe9f2c2",
+      "url": "https://github.com/stablyai/orca/releases/download/v1.4.304/orca-ide_1.4.304_amd64.deb"
     },
-    "version": "1.4.301"
+    "version": "1.4.304"
   },
   "seafile-client": {
     "desktop": {
@@ -83,10 +83,10 @@
   },
   "siyuan": {
     "desktop": {
-      "sha256": "280f7e46e6bed0bd8f87905e659836a85e8b2f4562c6599c67152d631d571223",
-      "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.8.12/siyuan-3.8.12-linux.deb"
+      "sha256": "c4ceb545583e829828568cdc3afe02cc49d0295b485aca0cc3b5b1cf8d2b32ef",
+      "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-linux.deb"
     },
-    "version": "3.8.12"
+    "version": "3.9.0"
   },
   "spotify": {
     "desktop": {
