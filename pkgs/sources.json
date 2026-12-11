@@ -1,10 +1,10 @@
 {
   "antigravity-cli": {
     "cli": {
-      "sha256": "sha256-U+0lkZcnwR4amM9Od2w4tAFDAEpu+H7ymtzhKNUC4Dc=",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-6487878381993984/linux-x64/cli_linux_x64.tar.gz"
+      "sha256": "sha256-ahvQDi5FiWwvrcdmuQCJ8nMTYIuEwTAe5yaGC3NNud4=",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6516369450205184/linux-x64/cli_linux_x64.tar.gz"
     },
-    "version": "1.5.29"
+    "version": "1.5.30"
   },
   "antigravity-hub": {
     "desktop": {
@@ -34,17 +34,17 @@
   },
   "codex": {
     "package": {
-      "sha256": "b9ee41b79c26c8317001828fc6dd4ea30b38c8b191ec53ae8d56bf3148672281",
-      "url": "https://github.com/openai/codex/releases/download/rust-v0.175.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+      "sha256": "adddda54e486a41e38b700771d4bb0da1a1d51cc77a2b57dbd0ebfb08f06abf3",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-x86_64-unknown-linux-musl.tar.gz"
     },
-    "version": "0.175.0"
+    "version": "0.177.1"
   },
   "feishu": {
     "desktop": {
-      "sha256": "sha256-fHRM4QHin1DY0PwJl4i2TLOJ3eMXgXin/On/zb8pbhM=",
-      "url": "https://sf3-cn.feishucdn.com/obj/ee-appcenter/fc38d53a/Feishu-linux_x64-7.72.23.deb"
+      "sha256": "sha256-UhKocG0kw0/fRyhQKVqODVovaEO0YnSQX72JZHS8vUY=",
+      "url": "https://sf3-cn.feishucdn.com/obj/ee-appcenter/3f2411ec/Feishu-linux_x64-8.4.23.deb"
     },
-    "version": "7.72.23"
+    "version": "8.4.23"
   },
   "fuse3": {
     "src": {
@@ -69,10 +69,10 @@
   },
   "orca": {
     "desktop": {
-      "sha256": "6377bd8211d5932ce6a303843feb3ff024fbe0133484bfda45996b343fe9f2c2",
-      "url": "https://github.com/stablyai/orca/releases/download/v1.4.304/orca-ide_1.4.304_amd64.deb"
+      "sha256": "ebb3a1dc95db827de66fe40daa2a1edb520032d4f4ad388014a83c225d1ecf95",
+      "url": "https://github.com/stablyai/orca/releases/download/v1.4.305/orca-ide_1.4.305_amd64.deb"
     },
-    "version": "1.4.304"
+    "version": "1.4.305"
   },
   "seafile-client": {
     "desktop": {
