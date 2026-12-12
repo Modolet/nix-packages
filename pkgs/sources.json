@@ -1,21 +1,21 @@
 {
   "antigravity-cli": {
     "cli": {
-      "sha256": "sha256-ahvQDi5FiWwvrcdmuQCJ8nMTYIuEwTAe5yaGC3NNud4=",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6516369450205184/linux-x64/cli_linux_x64.tar.gz"
+      "sha256": "sha256-QLxKPBBUMTMrGZm1bvdURREBRWqpRciJZk2EPefG2ao=",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6137101020954624/linux-x64/cli_linux_x64.tar.gz"
     },
-    "version": "1.5.30"
+    "version": "1.5.31"
   },
   "antigravity-hub": {
     "desktop": {
-      "sha256": "sha256-DzK2Kp/Gpy9lsz8HluDEqhrhmfemnAWB3sNsXvkphqA=",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/linux-x64/Antigravity.tar.gz"
+      "sha256": "sha256-iCzApTnHA6fFaK99V5dctm5Jd98ZhDqQsAWIKf62hmo=",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/linux-x64/Antigravity.tar.gz"
     },
     "localization": {
-      "sha256": "7cb8873dbaa7cac4635c491f487178992e837d8cd93c85d1d08c531dacb15bbb",
-      "url": "https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization/releases/download/v2.39.0/app.asar"
+      "sha256": "76c11f9944570bf8bdf2d1400f70320ead02f19b70f6181f3745209b959d0cad",
+      "url": "https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization/releases/download/v2.40.0/app.asar"
     },
-    "version": "2.39.0"
+    "version": "2.40.0"
   },
   "antigravity-ide": {
     "desktop": {
@@ -34,10 +34,10 @@
   },
   "codex": {
     "package": {
-      "sha256": "adddda54e486a41e38b700771d4bb0da1a1d51cc77a2b57dbd0ebfb08f06abf3",
-      "url": "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-x86_64-unknown-linux-musl.tar.gz"
+      "sha256": "385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.gz"
     },
-    "version": "0.177.1"
+    "version": "0.177.3"
   },
   "feishu": {
     "desktop": {
@@ -69,10 +69,10 @@
   },
   "orca": {
     "desktop": {
-      "sha256": "ebb3a1dc95db827de66fe40daa2a1edb520032d4f4ad388014a83c225d1ecf95",
-      "url": "https://github.com/stablyai/orca/releases/download/v1.4.305/orca-ide_1.4.305_amd64.deb"
+      "sha256": "4480f133db20cf7234c89223e897d205e699e66b5adaea70f20c85f18e328e0a",
+      "url": "https://github.com/stablyai/orca/releases/download/v1.4.308/orca-ide_1.4.308_amd64.deb"
     },
-    "version": "1.4.305"
+    "version": "1.4.308"
   },
   "seafile-client": {
     "desktop": {
@@ -97,14 +97,14 @@
   },
   "t3code": {
     "cli": {
-      "sha256": "ea80913cdfb6c823614cac110dc86b32dc7a9fb3369cedacea029ef08414e7a4",
-      "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.15/t3-0.1.15-linux-x64.tar.gz"
+      "sha256": "f1ba7ef3a640126cfdffd328e2ddbc3d634aa251189889f10b2242a481d413ca",
+      "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-x64.tar.gz"
     },
     "desktop": {
-      "sha256": "d6c5b12b98dc79f6a57edf49f414c7d15167102da287bc256a0bf083e016bd85",
-      "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.15/T3-Code-0.1.15-amd64.deb"
+      "sha256": "fc49ad36be5d7d101bf8ef78ef0bb34ac64593d3222f21379a828e0f43a278ba",
+      "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-0.1.16-amd64.deb"
     },
-    "version": "0.1.15"
+    "version": "0.1.16"
   },
   "vkd3d-proton": {
     "src": {
