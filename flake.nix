@@ -24,15 +24,19 @@
               ];
           };
           sources = builtins.fromJSON (builtins.readFile ./pkgs/sources.json);
+          codex = pkgs.callPackage ./pkgs/codex.nix { release = sources.codex; };
         in
         import ./pkgs/native.nix { inherit pkgs sources; }
         // import ./pkgs/desktop.nix { inherit pkgs sources; }
         // import ./pkgs/antigravity.nix { inherit pkgs sources; }
         // {
           vkd3d-proton = pkgs.callPackage ./pkgs/vkd3d-proton.nix { release = sources.vkd3d-proton; };
-          t3code = pkgs.callPackage ./pkgs/t3code.nix { release = sources.t3code; };
+          t3code = pkgs.callPackage ./pkgs/t3code.nix {
+            inherit codex;
+            release = sources.t3code;
+          };
           orca = pkgs.callPackage ./pkgs/orca.nix { release = sources.orca; };
-          codex = pkgs.callPackage ./pkgs/codex.nix { release = sources.codex; };
+          inherit codex;
         };
     };
 }

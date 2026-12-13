@@ -10,6 +10,7 @@
   buildFHSEnv,
   appimageTools,
   makeWrapper,
+  codex,
   release,
 }:
 let
@@ -28,7 +29,7 @@ let
           p.stdenv.cc.cc.lib
           p.git
           p.gh
-          p.codex
+          codex
         ];
     }
   );
