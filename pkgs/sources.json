@@ -34,10 +34,10 @@
   },
   "codex": {
     "package": {
-      "sha256": "385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850",
-      "url": "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.gz"
+      "sha256": "5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz"
     },
-    "version": "0.177.3"
+    "version": "0.177.4"
   },
   "feishu": {
     "desktop": {
@@ -69,10 +69,10 @@
   },
   "orca": {
     "desktop": {
-      "sha256": "4480f133db20cf7234c89223e897d205e699e66b5adaea70f20c85f18e328e0a",
-      "url": "https://github.com/stablyai/orca/releases/download/v1.4.308/orca-ide_1.4.308_amd64.deb"
+      "sha256": "62007ff0f139d74422ca12ca1e4c4ba72d8c7cbe3f28aa8faa89cf21420fc12b",
+      "url": "https://github.com/stablyai/orca/releases/download/v1.4.309/orca-ide_1.4.309_amd64.deb"
     },
-    "version": "1.4.308"
+    "version": "1.4.309"
   },
   "seafile-client": {
     "desktop": {
