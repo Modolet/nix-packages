@@ -1,21 +1,21 @@
 {
   "antigravity-cli": {
     "cli": {
-      "sha256": "sha256-QLxKPBBUMTMrGZm1bvdURREBRWqpRciJZk2EPefG2ao=",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6137101020954624/linux-x64/cli_linux_x64.tar.gz"
+      "sha256": "sha256-HZi7G1utftVhtMR3PS3Dwg6pFimui7XQJ48Lo21H2U0=",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.32-5925222952599552/linux-x64/cli_linux_x64.tar.gz"
     },
-    "version": "1.5.31"
+    "version": "1.5.32"
   },
   "antigravity-hub": {
     "desktop": {
-      "sha256": "sha256-iCzApTnHA6fFaK99V5dctm5Jd98ZhDqQsAWIKf62hmo=",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/linux-x64/Antigravity.tar.gz"
+      "sha256": "sha256-2bpA/8ZzPGzhnOUuPcuSw1RQWowg8dp1OLENZZHKKDk=",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/linux-x64/Antigravity.tar.gz"
     },
     "localization": {
-      "sha256": "76c11f9944570bf8bdf2d1400f70320ead02f19b70f6181f3745209b959d0cad",
-      "url": "https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization/releases/download/v2.40.0/app.asar"
+      "sha256": "7051241126d01e083a5db20bdc77cc476c0d47357424de7f18a858078fa93bcb",
+      "url": "https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization/releases/download/v2.41.1/app.asar"
     },
-    "version": "2.40.0"
+    "version": "2.41.1"
   },
   "antigravity-ide": {
     "desktop": {
@@ -27,17 +27,17 @@
   },
   "clash-verge-rev": {
     "desktop": {
-      "sha256": "add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf",
-      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_amd64.deb"
+      "sha256": "0b2f77abbb1fd0c4bbf9069b5caa537e43fc78511175da7fbfc6de6de3d46e6d",
+      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_amd64.deb"
     },
-    "version": "2.5.10"
+    "version": "2.6.0"
   },
   "codex": {
     "package": {
-      "sha256": "5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9",
-      "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz"
+      "sha256": "493626d618ba486c9322d273f475d28ab55d45301c4827f148b702a39377a84d",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
     },
-    "version": "0.177.4"
+    "version": "0.178.0"
   },
   "feishu": {
     "desktop": {
@@ -69,10 +69,10 @@
   },
   "orca": {
     "desktop": {
-      "sha256": "15bb08cd96d0833697d865d4ed02ca0d1165d0fd393bda7b31c3034d9994071f",
-      "url": "https://github.com/stablyai/orca/releases/download/v1.4.310/orca-ide_1.4.310_amd64.deb"
+      "sha256": "77e741ad296d25e89b801be918ee94ebe2ad1e17fa462aa0993ae2998325bb54",
+      "url": "https://github.com/stablyai/orca/releases/download/v1.4.311/orca-ide_1.4.311_amd64.deb"
     },
-    "version": "1.4.310"
+    "version": "1.4.311"
   },
   "seafile-client": {
     "desktop": {
