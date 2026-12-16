@@ -3,18 +3,23 @@
 # @author modolet <y@xxyx.io>
 # @date 2026-11-27
 import argparse
+import contextlib
 import gzip
 import json
+import os
 import re
+import shutil
+import stat
 import subprocess
+import tempfile
 from pathlib import Path
 
 
+FAKE_HASH = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+SRI_SHA256_RE = re.compile(r"^sha256-[A-Za-z0-9+/]{43}=$")
+ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*m")
+
 RELEASES = {
-    "t3code": (
-        "pingdotgg/t3code", "v",
-        {"desktop": "T3-Code-{version}-amd64.deb", "cli": "t3-{version}-linux-x64.tar.gz"},
-    ),
     "orca": ("stablyai/orca", "v", {"desktop": "orca-ide_{version}_amd64.deb"}),
     "codex": (
         "openai/codex", "rust-v", {"package": "codex-package-x86_64-unknown-linux-musl.tar.gz"},
@@ -72,16 +77,129 @@ def github_release(repo, prefix, filenames):
     return source
 
 
-def vkd3d_proton(current):
+def is_valid_sri_sha256(value):
+    return isinstance(value, str) and bool(SRI_SHA256_RE.fullmatch(value)) and value != FAKE_HASH
+
+
+def prefetch_github_source(repo, tag):
+    owner, name = repo.split("/", 1)
+    url = f"https://github.com/{repo}/archive/refs/tags/{tag}.tar.gz"
+    result = subprocess.check_output(
+        ["nix", "store", "prefetch-file", "--unpack", "--json", url], text=True
+    )
+    return {
+        "owner": owner,
+        "repo": name,
+        "tag": tag,
+        "hash": json.loads(result)["hash"],
+    }
+
+
+@contextlib.contextmanager
+def staged_flake(root, sources):
+    with tempfile.TemporaryDirectory(prefix="nix-packages-stage-") as tmp:
+        stage = Path(tmp)
+        shutil.copy2(root / "flake.nix", stage / "flake.nix")
+        shutil.copy2(root / "flake.lock", stage / "flake.lock")
+        shutil.copytree(root / "pkgs", stage / "pkgs")
+        save(stage / "pkgs" / "sources.json", sources)
+        yield stage
+
+
+def extract_fod_hash(stage, attr):
+    proc = subprocess.run(
+        ["nix", "build", "--no-link", "--no-eval-cache", f"path:{stage}#{attr}"],
+        cwd=stage,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    stderr = ANSI_ESCAPE_RE.sub("", proc.stderr or "")
+    tail = "\n".join(stderr.splitlines()[-40:])
+    if proc.returncode == 0:
+        raise ValueError(
+            f"expected FOD hash mismatch for {attr}, but nix build unexpectedly succeeded"
+        )
+    matches = set(
+        re.findall(
+            r"specified:\s*"
+            + re.escape(FAKE_HASH)
+            + r"\s+got:\s*(sha256-[A-Za-z0-9+/]{43}=)",
+            stderr,
+        )
+    )
+    all_got = set(re.findall(r"\bgot:\s*(sha256-[A-Za-z0-9+/]{43}=)", stderr))
+    if len(matches) != 1 or all_got != matches:
+        raise ValueError(
+            f"failed to extract unique FOD hash for {attr} "
+            f"(matched={sorted(matches)}, all_got={sorted(all_got)}):\n{tail}"
+        )
+    extracted = next(iter(matches))
+    if not is_valid_sri_sha256(extracted):
+        raise ValueError(f"extracted invalid FOD hash for {attr}: {extracted}\n{tail}")
+    return extracted
+
+
+def t3code(current, root, baseline, refresh_hashes=False):
+    repo = "pingdotgg/t3code"
+    release, version = github_latest(repo, "v")
+    tag = release["tag_name"]
+    src = current.get("src") if isinstance(current.get("src"), dict) else {}
+    if (
+        not refresh_hashes
+        and current.get("version") == version
+        and src.get("owner") == "pingdotgg"
+        and src.get("repo") == "t3code"
+        and src.get("tag") == tag
+        and is_valid_sri_sha256(src.get("hash"))
+        and is_valid_sri_sha256(current.get("pnpmDepsHash"))
+        and is_valid_sri_sha256(current.get("cargoHash"))
+    ):
+        return current
+    if current.get("version") and version_key(version) < version_key(current["version"]):
+        return {"version": version}
+
+    if (
+        not refresh_hashes
+        and src.get("owner") == "pingdotgg"
+        and src.get("repo") == "t3code"
+        and src.get("tag") == tag
+        and is_valid_sri_sha256(src.get("hash"))
+    ):
+        new_src = src
+    else:
+        new_src = prefetch_github_source(repo, tag)
+
+    candidate = {
+        "version": version,
+        "src": new_src,
+        "cargoHash": FAKE_HASH,
+        "pnpmDepsHash": FAKE_HASH,
+    }
+    with staged_flake(root, baseline | {"t3code": candidate}) as stage:
+        candidate["cargoHash"] = extract_fod_hash(
+            stage, "t3code.resourceMonitor.cargoDeps.vendorStaging"
+        )
+        save(stage / "pkgs" / "sources.json", baseline | {"t3code": candidate})
+        candidate["pnpmDepsHash"] = extract_fod_hash(stage, "t3code.unwrapped.pnpmDeps")
+    return candidate
+
+
+def vkd3d_proton(current, root):
     repo = "HansKristian-Work/vkd3d-proton"
     release, version = github_latest(repo, "v")
     if current.get("version") == version:
         return current
-    checkout = json.loads(subprocess.check_output([
-        "nix", "run", "--inputs-from", ".", "nixpkgs#nix-prefetch-git", "--",
-        "--url", f"https://github.com/{repo}.git",
-        "--rev", f"refs/tags/{release['tag_name']}", "--fetch-submodules", "--quiet",
-    ]))
+    checkout = json.loads(
+        subprocess.check_output(
+            [
+                "nix", "run", "--inputs-from", ".", "nixpkgs#nix-prefetch-git", "--",
+                "--url", f"https://github.com/{repo}.git",
+                "--rev", f"refs/tags/{release['tag_name']}", "--fetch-submodules", "--quiet",
+            ],
+            cwd=root,
+        )
+    )
     return {
         "version": version,
         "src": {key: checkout[key] for key in ("url", "rev", "hash")},
@@ -232,9 +350,28 @@ def antigravity_ide():
 
 
 def save(path, sources):
-    temp = path.with_suffix(".tmp")
-    temp.write_text(json.dumps(sources, indent=2, sort_keys=True) + "\n")
-    temp.replace(path)
+    payload = json.dumps(sources, indent=2, sort_keys=True) + "\n"
+    mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o644
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as handle:
+            temp_path = Path(handle.name)
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(temp_path, mode)
+        os.replace(temp_path, path)
+    except BaseException:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
+        raise
 
 
 def version_key(version):
@@ -244,6 +381,11 @@ def version_key(version):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--build", action="store_true", help="validate each update before keeping it")
+    parser.add_argument(
+        "--refresh-hashes",
+        action="store_true",
+        help="force recomputation of t3code source and FOD hashes even if version is unchanged",
+    )
     parser.add_argument("packages", nargs="*", help="optional subset of packages to update")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
@@ -257,7 +399,8 @@ def main():
         "antigravity-ide": lambda _: antigravity_ide(),
         "feishu": feishu,
         "spotify": lambda _: spotify(),
-        "vkd3d-proton": vkd3d_proton,
+        "t3code": lambda current: t3code(current, root, sources, refresh_hashes=args.refresh_hashes),
+        "vkd3d-proton": lambda current: vkd3d_proton(current, root),
         "libvirt": libvirt,
     }
     if args.packages:
@@ -275,17 +418,19 @@ def main():
                 print(f"{name}: keeping {previous['version']} instead of {version}", flush=True)
                 continue
             print(f"{name}: {version}", flush=True)
-            if candidate == previous:
+            if candidate == previous and not args.refresh_hashes:
                 continue
             updated = sources | {name: candidate}
-            save(path, updated)
             if args.build:
-                try:
-                    subprocess.run(["nix", "build", "--no-link", f".#{name}"], cwd=root, check=True)
-                except BaseException:
-                    save(path, sources)
-                    raise
-            sources = updated
+                with staged_flake(root, updated) as stage:
+                    subprocess.run(
+                        ["nix", "build", "--no-link", "--no-eval-cache", f"path:{stage}#{name}"],
+                        cwd=root,
+                        check=True,
+                    )
+            if candidate != previous:
+                save(path, updated)
+                sources = updated
         except (KeyError, ValueError, OSError, StopIteration, subprocess.CalledProcessError) as error:
             print(f"{name}: {error}", flush=True)
             failed.append(name)

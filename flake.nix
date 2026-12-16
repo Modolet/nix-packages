@@ -31,7 +31,7 @@
         // import ./pkgs/antigravity.nix { inherit pkgs sources; }
         // {
           vkd3d-proton = pkgs.callPackage ./pkgs/vkd3d-proton.nix { release = sources.vkd3d-proton; };
-          t3code = pkgs.callPackage ./pkgs/t3code.nix {
+          t3code = pkgs.callPackage ./pkgs/t3code {
             inherit codex;
             release = sources.t3code;
           };

@@ -96,13 +96,13 @@
     "version": "1.3.4.258.gc60b10b0946a"
   },
   "t3code": {
-    "cli": {
-      "sha256": "f1ba7ef3a640126cfdffd328e2ddbc3d634aa251189889f10b2242a481d413ca",
-      "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/t3-0.1.16-linux-x64.tar.gz"
-    },
-    "desktop": {
-      "sha256": "fc49ad36be5d7d101bf8ef78ef0bb34ac64593d3222f21379a828e0f43a278ba",
-      "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-0.1.16-amd64.deb"
+    "cargoHash": "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=",
+    "pnpmDepsHash": "sha256-BOXiyB77KQ1Yp7/v5T50ptvXt66pxukpJD49RAS7X/k=",
+    "src": {
+      "hash": "sha256-g7iwYrCBnxcIZ/oOC7JmHyY3Z32dVq6R5j0+1MJtw8M=",
+      "owner": "pingdotgg",
+      "repo": "t3code",
+      "tag": "v0.1.16"
     },
     "version": "0.1.16"
   },
