@@ -4,7 +4,6 @@
 # @date 2026-11-27
 import argparse
 import contextlib
-import gzip
 import json
 import os
 import re
@@ -18,20 +17,6 @@ from pathlib import Path
 FAKE_HASH = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 SRI_SHA256_RE = re.compile(r"^sha256-[A-Za-z0-9+/]{43}=$")
 ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*m")
-
-RELEASES = {
-    "orca": ("stablyai/orca", "v", {"desktop": "orca-ide_{version}_amd64.deb"}),
-    "codex": (
-        "openai/codex", "rust-v", {"package": "codex-package-x86_64-unknown-linux-musl.tar.gz"},
-    ),
-    "seafile-client": ("haiwen/seafile-client", "v", {"desktop": "Seafile-x86_64.AppImage"}),
-    "siyuan": ("siyuan-note/siyuan", "v", {"desktop": "siyuan-{version}-linux.deb"}),
-    "clash-verge-rev": (
-        "clash-verge-rev/clash-verge-rev", "v", {"desktop": "Clash.Verge_{version}_amd64.deb"},
-    ),
-    "fuse3": ("libfuse/libfuse", "fuse-", {"src": "fuse-{version}.tar.gz"}),
-    "linux-pam": ("linux-pam/linux-pam", "v", {"src": "Linux-PAM-{version}.tar.xz"}),
-}
 
 
 def fetch(url):
@@ -185,27 +170,6 @@ def t3code(current, root, baseline, refresh_hashes=False):
     return candidate
 
 
-def vkd3d_proton(current, root):
-    repo = "HansKristian-Work/vkd3d-proton"
-    release, version = github_latest(repo, "v")
-    if current.get("version") == version:
-        return current
-    checkout = json.loads(
-        subprocess.check_output(
-            [
-                "nix", "run", "--inputs-from", ".", "nixpkgs#nix-prefetch-git", "--",
-                "--url", f"https://github.com/{repo}.git",
-                "--rev", f"refs/tags/{release['tag_name']}", "--fetch-submodules", "--quiet",
-            ],
-            cwd=root,
-        )
-    )
-    return {
-        "version": version,
-        "src": {key: checkout[key] for key in ("url", "rev", "hash")},
-    }
-
-
 def feishu(current):
     payload = json.loads(fetch("https://www.feishu.cn/api/package_info?platform=10"))
     link = payload["data"]["download_link"].split("?", 1)[0]
@@ -219,33 +183,6 @@ def feishu(current):
     if current.get("desktop", {}).get("url") == url:
         return current
     return {"version": match[2], "desktop": asset(url)}
-
-
-def spotify():
-    base = "https://repository.spotify.com/"
-    index = gzip.decompress(fetch(base + "dists/stable/non-free/binary-amd64/Packages.gz"))
-    packages = [dict(re.findall(r"^([\w-]+): (.+)$", entry, re.MULTILINE))
-                for entry in index.decode().split("\n\n")]
-    pkg = next(item for item in packages
-               if item.get("Package") == "spotify-client" and item.get("Architecture") == "amd64")
-    filename, digest = pkg["Filename"], pkg["SHA256"]
-    if not re.fullmatch(r"pool/non-free/s/spotify-client/spotify-client_[\w.]+_amd64\.deb", filename):
-        raise ValueError("unexpected Spotify package filename")
-    if not re.fullmatch(r"[0-9a-f]{64}", digest):
-        raise ValueError("missing Spotify package SHA-256")
-    return {"version": pkg["Version"].split(":")[-1], "desktop": asset(base + filename, digest)}
-
-
-def libvirt(current):
-    tags = json.loads(fetch(
-        "https://gitlab.com/api/v4/projects/192693/repository/tags?order_by=version&sort=desc"
-    ))
-    version = next(item["name"][1:] for item in tags
-                   if re.fullmatch(r"v\d+\.\d+\.\d+", item["name"]))
-    if current.get("version") == version:
-        return current
-    url = f"https://download.libvirt.org/libvirt-{version}.tar.xz"
-    return {"version": version, "src": asset(url)}
 
 
 def antigravity_cli(current):
@@ -325,30 +262,6 @@ def antigravity_hub(current):
     return source
 
 
-def antigravity_ide():
-    info = json.loads(fetch(
-        "https://antigravity-ide-auto-updater-974169037036.us-central1.run.app"
-        "/api/update/linux-x64/stable/latest"
-    ))
-    url = info["url"].replace(" ", "%20")
-    match = re.fullmatch(
-        r"https://edgedl\.me\.gvt1\.com/edgedl/release2/j0qc3/antigravity/stable/"
-        r"(\d+\.\d+\.\d+)-\d+/linux-x64/Antigravity%20IDE\.tar\.gz",
-        url,
-    )
-    digest = info.get("sha256hash") or ""
-    vscode_version = info.get("productVersion") or ""
-    if not match or not re.fullmatch(r"[0-9a-f]{64}", digest) or not re.fullmatch(
-        r"\d+\.\d+\.\d+", vscode_version
-    ):
-        raise ValueError("unexpected Antigravity IDE update payload")
-    return {
-        "version": match[1],
-        "vscodeVersion": vscode_version,
-        "desktop": asset(url, digest),
-    }
-
-
 def save(path, sources):
     payload = json.dumps(sources, indent=2, sort_keys=True) + "\n"
     mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o644
@@ -392,16 +305,15 @@ def main():
     path = root / "pkgs" / "sources.json"
     sources = json.loads(path.read_text())
     getters = {
-        name: lambda _current, spec=spec: github_release(*spec) for name, spec in RELEASES.items()
-    } | {
         "antigravity-cli": antigravity_cli,
         "antigravity-hub": antigravity_hub,
-        "antigravity-ide": lambda _: antigravity_ide(),
+        "codex": lambda _: github_release(
+            "openai/codex",
+            "rust-v",
+            {"package": "codex-package-x86_64-unknown-linux-musl.tar.gz"},
+        ),
         "feishu": feishu,
-        "spotify": lambda _: spotify(),
         "t3code": lambda current: t3code(current, root, sources, refresh_hashes=args.refresh_hashes),
-        "vkd3d-proton": lambda current: vkd3d_proton(current, root),
-        "libvirt": libvirt,
     }
     if args.packages:
         unknown = [name for name in args.packages if name not in getters]

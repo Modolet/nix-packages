@@ -15,14 +15,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - group: launchers
-            packages: .#t3code .#orca .#codex
-          - group: antigravity
-            packages: .#antigravity-cli .#antigravity-hub .#antigravity-ide
-          - group: desktop
-            packages: .#seafile-client .#siyuan .#clash-verge-rev .#feishu .#spotify
-          - group: system
-            packages: .#fuse3 .#linux-pam .#vkd3d-proton .#libvirt
+          - group: codex-t3code
+            packages: .#t3code .#codex
+          - group: antigravity-feishu
+            packages: .#antigravity-cli .#antigravity-hub .#feishu
     name: Build ${{ matrix.group }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

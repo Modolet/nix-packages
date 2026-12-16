@@ -18,25 +18,20 @@
               builtins.elem (nixpkgs.lib.getName pkg) [
                 "antigravity-cli"
                 "antigravity-hub"
-                "antigravity-ide"
                 "feishu"
-                "spotify"
               ];
           };
           sources = builtins.fromJSON (builtins.readFile ./pkgs/sources.json);
           codex = pkgs.callPackage ./pkgs/codex.nix { release = sources.codex; };
         in
-        import ./pkgs/native.nix { inherit pkgs sources; }
-        // import ./pkgs/desktop.nix { inherit pkgs sources; }
-        // import ./pkgs/antigravity.nix { inherit pkgs sources; }
+        import ./pkgs/antigravity.nix { inherit pkgs sources; }
         // {
-          vkd3d-proton = pkgs.callPackage ./pkgs/vkd3d-proton.nix { release = sources.vkd3d-proton; };
+          inherit codex;
+          feishu = pkgs.callPackage ./pkgs/feishu.nix { release = sources.feishu; };
           t3code = pkgs.callPackage ./pkgs/t3code {
             inherit codex;
             release = sources.t3code;
           };
-          orca = pkgs.callPackage ./pkgs/orca.nix { release = sources.orca; };
-          inherit codex;
         };
     };
 }
