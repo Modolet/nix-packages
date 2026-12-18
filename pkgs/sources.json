@@ -1,28 +1,24 @@
 {
   "antigravity-cli": {
     "cli": {
-      "sha256": "sha256-03jmOq2uX1I2oFi///a5dUbHLTyEn9iQ2Pov9KGPp9A=",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-4928579482550272/linux-x64/cli_linux_x64.tar.gz"
+      "sha256": "sha256-dNCxEeeD3jSQjTmSygBuDoHqH6V51PvES/ESDXl4qxQ=",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-6746620096806912/linux-x64/cli_linux_x64.tar.gz"
     },
-    "version": "1.6.0"
+    "version": "1.6.1"
   },
   "antigravity-hub": {
     "desktop": {
-      "sha256": "sha256-2bpA/8ZzPGzhnOUuPcuSw1RQWowg8dp1OLENZZHKKDk=",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/linux-x64/Antigravity.tar.gz"
+      "sha256": "sha256-+AeRJYS1Sz8HV8mybjBb0zjNPHHuKfNBReMkQa4LLN0=",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.3-4519145484713984/linux-x64/Antigravity.tar.gz"
     },
-    "localization": {
-      "sha256": "7051241126d01e083a5db20bdc77cc476c0d47357424de7f18a858078fa93bcb",
-      "url": "https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization/releases/download/v2.41.1/app.asar"
-    },
-    "version": "2.41.1"
+    "version": "2.41.3"
   },
   "codex": {
     "package": {
-      "sha256": "493626d618ba486c9322d273f475d28ab55d45301c4827f148b702a39377a84d",
-      "url": "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+      "sha256": "415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
     },
-    "version": "0.178.0"
+    "version": "0.179.0"
   },
   "feishu": {
     "desktop": {
