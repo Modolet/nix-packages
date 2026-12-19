@@ -1,10 +1,10 @@
 {
   "antigravity-cli": {
     "cli": {
-      "sha256": "sha256-dNCxEeeD3jSQjTmSygBuDoHqH6V51PvES/ESDXl4qxQ=",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-6746620096806912/linux-x64/cli_linux_x64.tar.gz"
+      "sha256": "sha256-Gn+kRvl7JJopFc3KhGNkqLN6Kc6bBHSmIHHrV0VMuyY=",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-6426569854550016/linux-x64/cli_linux_x64.tar.gz"
     },
-    "version": "1.6.1"
+    "version": "1.6.2"
   },
   "antigravity-hub": {
     "desktop": {
@@ -29,13 +29,13 @@
   },
   "t3code": {
     "cargoHash": "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=",
-    "pnpmDepsHash": "sha256-BOXiyB77KQ1Yp7/v5T50ptvXt66pxukpJD49RAS7X/k=",
+    "pnpmDepsHash": "sha256-/OnlJ15FHNm53qjSpTW5l8007olKp5cAuJ18dk6VAzI=",
     "src": {
-      "hash": "sha256-g7iwYrCBnxcIZ/oOC7JmHyY3Z32dVq6R5j0+1MJtw8M=",
+      "hash": "sha256-S9Rq49GulW3bryT66IfT1wvAtw5zswnT8JvfPwgxazM=",
       "owner": "pingdotgg",
       "repo": "t3code",
-      "tag": "v0.1.16"
+      "tag": "v0.1.17"
     },
-    "version": "0.1.16"
+    "version": "0.1.17"
   }
 }
