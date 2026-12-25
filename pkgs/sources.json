@@ -1,10 +1,10 @@
 {
   "antigravity-cli": {
     "cli": {
-      "sha256": "sha256-ZwNMkPvYmlC/R0oQMcKu+KSvkjPum6sIWhA2Ns1Bf/A=",
-      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.4-4620199824064512/linux-x64/cli_linux_x64.tar.gz"
+      "sha256": "sha256-BEGpxrObFIHT7MYNhvY9eDEmXmLspEvl5OUbbiE+UjI=",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.5-6498778992214016/linux-x64/cli_linux_x64.tar.gz"
     },
-    "version": "1.6.4"
+    "version": "1.6.5"
   },
   "antigravity-hub": {
     "desktop": {
